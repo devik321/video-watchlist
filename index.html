@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📺 Video Watchlist</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <button id="theme-toggle" class="theme-toggle" title="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="container">
+        <div class="app">
+            <!-- Header -->
+            <div class="header">
+                <h1>
+                    <img src="favicon.svg" alt="Watchlist" class="header-icon">
+                    Video Watchlist
+                </h1>
+                <p class="subtitle">Save videos to watch later</p>
+                <div class="stats">
+                    <div class="stat-card">
+                        <span class="stat-number" id="total-videos">0</span>
+                        <span class="stat-label">Total Videos</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="watched-videos">0</span>
+                        <span class="stat-label">Watched</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="unwatched-videos">0</span>
+                        <span class="stat-label">To Watch</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Video Section -->
+            <div class="add-section">
+                <h2><i class="fas fa-plus-circle"></i> Add New Video</h2>
+                <div class="add-form">
+                    <div class="input-group">
+                        <i class="fab fa-youtube"></i>
+                        <input type="text" id="url-input" placeholder="Paste YouTube URL here...">
+                    </div>
+                    <button id="fetch-btn" class="fetch-btn">
+                        <i class="fas fa-search"></i> Fetch Video Info
+                    </button>
+                </div>
+                <div id="preview-section" class="preview-section" style="display: none;">
+                    <div class="preview-card">
+                        <img id="preview-thumbnail" src="" alt="Video thumbnail" class="preview-thumbnail">
+                        <div class="preview-info">
+                            <h3 id="preview-title">Video Title</h3>
+                            <p id="preview-channel">Channel Name</p>
+                            <div class="preview-meta">
+                                <span id="preview-duration">Duration</span>
+                                <span id="preview-views">Views</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="add-options">
+                        <input type="text" id="custom-title" placeholder="Custom title (optional)">
+                        <textarea id="notes" placeholder="Add notes (optional)"></textarea>
+                        <select id="category-select">
+                            <option value="uncategorized">📁 Uncategorized</option>
+                            <option value="tutorial">📚 Tutorial</option>
+                            <option value="music">🎵 Music</option>
+                            <option value="entertainment">🎬 Entertainment</option>
+                            <option value="educational">🎓 Educational</option>
+                            <option value="tech">💻 Tech</option>
+                            <option value="gaming">🎮 Gaming</option>
+                            <option value="other">📌 Other</option>
+                        </select>
+                        <button id="add-video-btn" class="add-video-btn">
+                            <i class="fas fa-plus"></i> Add to Watchlist
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter & Search -->
+            <div class="toolbar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="Search videos...">
+                </div>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="unwatched">To Watch</button>
+                    <button class="filter-btn" data-filter="watched">Watched</button>
+                </div>
+                <select id="category-filter" class="category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="tutorial">📚 Tutorial</option>
+                    <option value="music">🎵 Music</option>
+                    <option value="entertainment">🎬 Entertainment</option>
+                    <option value="educational">🎓 Educational</option>
+                    <option value="tech">💻 Tech</option>
+                    <option value="gaming">🎮 Gaming</option>
+                    <option value="other">📌 Other</option>
+                </select>
+            </div>
+
+            <!-- Video List -->
+            <div id="video-list" class="video-list">
+                <div class="empty-state">
+                    <i class="fas fa-play-circle"></i>
+                    <h3>No videos yet</h3>
+                    <p>Add your first video to start building your watchlist!</p>
+                </div>
+            </div>
+
+            <!-- Currently Playing -->
+            <div id="player-section" class="player-section" style="display: none;">
+                <div class="player-header">
+                    <h2><i class="fas fa-play"></i> Now Playing</h2>
+                    <button id="close-player" class="close-btn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="video-container">
+                    <div id="player"></div>
+                </div>
+                <div id="now-playing-info" class="now-playing-info"></div>
+            </div>
+
+            <!-- Bulk Actions -->
+            <div class="bulk-actions">
+                <button id="mark-all-watched-btn">
+                    <i class="fas fa-check-double"></i> Mark All Watched
+                </button>
+                <button id="clear-watched-btn">
+                    <i class="fas fa-trash"></i> Clear Watched
+                </button>
+                <button id="export-btn">
+                    <i class="fas fa-download"></i> Export List
+                </button>
+                <button id="import-btn">
+                    <i class="fas fa-upload"></i> Import List
+                </button>
+                <input type="file" id="import-file" accept=".json" hidden>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Video added!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
